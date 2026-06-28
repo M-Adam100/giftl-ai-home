@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giftl-AI — The Thoughtful Gift Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── Variables ─────────────────────────────────────── */
+:root {
+  --bg:        #0F0D0A;
+  --surface:   #161310;
+  --surface2:  #1A1714;
+  --border:    #2A2520;
+  --border2:   #1E1A16;
+  --gold:      #C9A96E;
+  --gold-light:#D4B87A;
+  --gold-dim:  rgba(201,169,110,0.12);
+  --gold-glow: rgba(201,169,110,0.06);
+  --text:      #F0EBE0;
+  --text2:     #A09880;
+  --muted:     #7A7060;
+  --faint:     #4A4540;
+  --serif:     'Playfair Display', Georgia, serif;
+  --sans:      'DM Sans', sans-serif;
+}
+
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Grain overlay ─────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Typography helpers ────────────────────────────── */
+.serif  { font-family: var(--serif); }
+.italic { font-style: italic; }
+
+/* ── Reusable gold line ────────────────────────────── */
+.gold-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+/* ─────────────────────────────────────────────────── */
+/* NAV                                                 */
+/* ─────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s, background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(15,13,10,0.85);
+  backdrop-filter: blur(20px);
+  border-color: var(--border2);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo em { font-style: italic; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text2); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--bg) !important;
+  padding: 9px 22px;
+  border-radius: 100px;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.nav-cta:hover {
+  background: var(--gold-light) !important;
+  transform: translateY(-1px);
+  color: var(--bg) !important;
+}
+
+/* ─────────────────────────────────────────────────── */
+/* HERO                                                */
+/* ─────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Decorative orbiting rings */
+.hero-rings {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  width: 700px; height: 700px;
+  pointer-events: none;
+}
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.08);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.ring-1 { width: 300px; height: 300px; animation: ring-spin 30s linear infinite; }
+.ring-2 { width: 480px; height: 480px; animation: ring-spin 50s linear infinite reverse; border-color: rgba(201,169,110,0.05); }
+.ring-3 { width: 650px; height: 650px; animation: ring-spin 80s linear infinite; border-color: rgba(201,169,110,0.03); }
+
+/* Dot on each ring */
+.ring::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+  transform: translateX(-50%);
+}
+
+@keyframes ring-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.2s forwards;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.4s forwards;
+}
+.hero-title em { color: var(--gold); }
+
+.hero-sub {
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 15px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 0 0 rgba(201,169,110,0);
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201,169,110,0.2);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 14px;
+  text-decoration: none;
+  padding: 14px 24px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Apple store badge aesthetic */
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.store-badge:hover { border-color: var(--gold); transform: translateY(-2px); }
+.store-badge-icon { font-size: 26px; }
+.store-badge-text { text-align: left; }
+.store-badge-text small { display: block; font-size: 10px; color: var(--faint); letter-spacing: 0.5px; text-transform: uppercase; }
+.store-badge-text span { display: block; font-size: 15px; font-weight: 500; color: var(--text); }
+
+/* Scroll hint */
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fade-up 1s ease 1.4s forwards;
+}
+.hero-scroll span { font-size: 10px; color: var(--faint); letter-spacing: 2px; text-transform: uppercase; }
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ─────────────────────────────────────────────────── */
+/* PHONE MOCKUP                                        */
+/* ─────────────────────────────────────────────────── */
+.mockup-section {
+  padding: 60px 24px 120px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.phone-wrap {
+  position: relative;
+  opacity: 0;
+  animation: fade-up 1s ease 1s forwards;
+}
+
+.phone {
+  width: 280px;
+  background: var(--surface);
+  border-radius: 44px;
+  border: 1px solid var(--border);
+  padding: 16px;
+  box-shadow:
+    0 0 0 1px rgba(201,169,110,0.08),
+    0 40px 80px rgba(0,0,0,0.6),
+    0 0 120px rgba(201,169,110,0.04);
+  position: relative;
+}
+
+/* Notch */
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  width: 90px; height: 28px;
+  background: var(--bg);
+  border-radius: 0 0 18px 18px;
+  z-index: 2;
+}
+
+.phone-screen {
+  background: var(--bg);
+  border-radius: 32px;
+  overflow: hidden;
+  height: 560px;
+  position: relative;
+}
+
+/* Simulated app UI inside phone */
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48px 18px 16px;
+  border-bottom: 1px solid var(--border2);
+}
+.phone-logo { font-family: var(--serif); font-size: 17px; color: var(--gold); }
+.phone-dots { display: flex; gap: 5px; }
+.phone-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+.phone-dot.active { background: var(--gold); width: 18px; border-radius: 3px; }
+
+.phone-content { padding: 20px 18px; }
+.phone-label { font-size: 9px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.phone-title { font-family: var(--serif); font-size: 22px; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+.phone-sub { font-size: 11px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.chip {
+  padding: 5px 11px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--sans);
+}
+.chip.active { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 500; }
+
+.phone-btn {
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: var(--sans);
+}
+
+/* Floating glow behind phone */
+.phone-glow {
+  position: absolute;
+  bottom: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 300px; height: 200px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────── */
+/* SECTION COMMONS                                     */
+/* ─────────────────────────────────────────────────── */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 48px;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.section-title em { color: var(--gold); font-style: italic; }
+.section-body {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+/* ─────────────────────────────────────────────────── */
+/* HOW IT WORKS                                        */
+/* ─────────────────────────────────────────────────── */
+.steps-section {
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+  background: linear-gradient(to bottom, var(--surface) 0%, var(--bg) 100%);
+}
+.steps-section > div { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 64px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.step {
+  background: var(--surface);
+  padding: 40px 36px;
+  position: relative;
+  transition: background 0.3s;
+}
+.step:hover { background: var(--surface2); }
+.step + .step { border-left: 1px solid var(--border); }
+
+.step-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  color: var(--gold);
+  opacity: 0.2;
+  line-height: 1;
+  margin-bottom: 20px;
+  display: block;
+}
+.step-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.step-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.step-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* ─────────────────────────────────────────────────── */
+/* FEATURES                                            */
+/* ─────────────────────────────────────────────────── */
+.features-section { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 64px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.feature {
+  background: var(--surface);
+  padding: 40px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature:hover { background: var(--surface2); }
+.feature:nth-child(odd) { border-right: 1px solid var(--border); }
+.feature:last-child, .feature:nth-last-child(2) { border-bottom: none; }
+
+/* Gold accent top line on hover */
+.feature::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.feature:hover::before { opacity: 1; }
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+.feature-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.feature-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+.feature-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(201,169,110,0.25);
+  border-radius: 100px;
+}
+
+/* Coming Soon feature card */
+.feature.coming-soon {
+  background: var(--bg);
+  border: 1px dashed rgba(201,169,110,0.2);
+  position: relative;
+  grid-column: 1 / -1;  /* spans full width */
+}
+.feature.coming-soon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,169,110,0.03) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.feature.coming-soon:hover { background: var(--surface); }
+.feature.coming-soon:hover::before { opacity: 1; }
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.3);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.coming-soon-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.coming-soon-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.coming-soon-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+.notif-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.3s, transform 0.3s;
+  animation: notif-float ease-in-out infinite;
+}
+.notif-card:nth-child(1) { animation-duration: 4s; animation-delay: 0s; }
+.notif-card:nth-child(2) { animation-duration: 5s; animation-delay: 0.8s; }
+.notif-card:nth-child(3) { animation-duration: 4.5s; animation-delay: 1.6s; }
+@keyframes notif-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+.notif-card:hover { border-color: rgba(201,169,110,0.3); }
+
+.notif-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold-dim);
+  border-radius: 10px;
+}
+.notif-text { flex: 1; }
+.notif-app { font-size: 10px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+.notif-title { font-size: 13px; color: var(--text); font-weight: 500; margin-bottom: 2px; font-family: var(--sans); }
+.notif-body { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.notif-time { font-size: 10px; color: var(--faint); flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .coming-soon-inner { grid-template-columns: 1fr; gap: 28px; }
+  .feature.coming-soon { grid-column: auto; }
+}
+
+/* ─────────────────────────────────────────────────── */
+/* CULTURAL SECTION                                    */
+/* ─────────────────────────────────────────────────── */
+.culture-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+}
+.culture-section > div {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.culture-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+.culture-tag {
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text2);
+  transition: all 0.25s;
+  cursor: default;
+}
+.culture-tag:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+.culture-tag.highlight { background: var(--gold-dim); border-color: rgba(201,169,110,0.3); color: var(--gold); }
+
+.culture-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.culture-card {
+  background: var(--bg);
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.culture-card:nth-child(odd) { border-right: 1px solid var(--border); }
+.culture-card:last-child, .culture-card:nth-last-child(2) { border-bottom: none; }
+.culture-card-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+.culture-card-title { font-family: var(--serif); font-size: 15px; color: var(--text); margin-bottom: 6px; }
+.culture-card-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ─────────────────────────────────────────────────── */
+/* MANAGER                                             */
+/* ─────────────────────────────────────────────────── */
+.manager-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 48px;
+  position: relative;
+}
+
+/* Subtle gold glow at the top to mark a section change */
+.manager-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 280px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.5;
+}
+
+.manager-intro { max-width: 720px; }
+
+/* Numbered pillar strip — 6 pillars laid out as a band of evenly
+   spaced tags. Doubles as a visual table-of-contents for the grid. */
+.manager-pillars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  margin: 64px 0 48px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pillar {
+  background: var(--surface);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.25s;
+  cursor: default;
+}
+.pillar:hover { background: var(--surface2); }
+.pillar-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.pillar-label {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* 2x3 grid of detailed pillar cards. Mirrors .features-grid layout
+   so the page rhythm stays consistent. */
+.manager-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.manager-card {
+  background: var(--surface);
+  padding: 38px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.manager-card:hover { background: var(--surface2); }
+.manager-card:nth-child(odd) { border-right: 1px solid var(--border); }
+.manager-card:last-child, .manager-card:nth-last-child(2) { border-bottom: none; }
+
+/* Gold top accent on hover — same flourish as .feature */
+.manager-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.manager-card:hover::before { opacity: 1; }
+
+.manager-card-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 14px;
+}
+.manager-card-icon {
+  font-size: 26px;
+  margin-bottom: 16px;
+  display: block;
+}
+.manager-card-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.manager-card-body {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.manager-card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.manager-card-meta span {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(201,169,110,0.25);
+  border-radius: 100px;
+}
+
+/* Closing pull-quote — a single elegant line on its own */
+.manager-quote {
+  text-align: center;
+  margin-top: 80px;
+  padding: 0 24px;
+}
+.manager-quote p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text2);
+  max-width: 720px;
+  margin: 0 auto;
+}
+.manager-quote p em {
+  color: var(--gold);
+  font-style: italic;
+}
+.manager-quote .gold-line { margin: 24px auto 0; }
+
+/* ─────────────────────────────────────────────────── */
+/* TESTIMONIALS / SOCIAL PROOF                         */
+/* ─────────────────────────────────────────────────── */
+.proof-section { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.proof-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.proof-card:hover { border-color: rgba(201,169,110,0.25); transform: translateY(-4px); }
+
+.proof-stars {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.proof-quote {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  font-style: italic;
+}
+.proof-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.proof-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.proof-name { font-size: 13px; color: var(--text2); }
+.proof-handle { font-size: 11px; color: var(--faint); }
+
+/* ─────────────────────────────────────────────────── */
+/* CTA SECTION                                         */
+/* ─────────────────────────────────────────────────── */
+.cta-section {
+  text-align: center;
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.cta-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.cta-title em { color: var(--gold); }
+
+.cta-sub {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 48px;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.cta-badges {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ─────────────────────────────────────────────────── */
+/* FOOTER                                              */
+/* ─────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border2);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo { font-family: var(--serif); font-size: 18px; color: var(--gold); }
+.footer-logo em { font-style: italic; }
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.footer-links a { font-size: 12px; color: var(--faint); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--text2); }
+
+.footer-copy { font-size: 12px; color: var(--faint); }
+
+/* ─────────────────────────────────────────────────── */
+/* DIVIDER / MARQUEE                                   */
+/* ─────────────────────────────────────────────────── */
+.marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+  padding: 16px 0;
+  background: var(--surface);
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 32px;
+  font-size: 12px;
+  color: var(--faint);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee-item .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.5; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ─────────────────────────────────────────────────── */
+/* ANIMATIONS                                          */
+/* ─────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─────────────────────────────────────────────────── */
+/* RESPONSIVE                                          */
+/* ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+
+  section, .steps-section > div, .features-section,
+  .proof-section, .cta-section { padding: 60px 24px; }
+
+  .steps-grid { grid-template-columns: 1fr; }
+  .step + .step { border-left: none; border-top: 1px solid var(--border); }
+
+  .features-grid { grid-template-columns: 1fr; }
+  .feature:nth-child(odd) { border-right: none; }
+  .feature:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+
+  /* Manager — collapse to single column + reflow pillar strip */
+  .manager-section { padding: 60px 24px; }
+  .manager-pillars { grid-template-columns: repeat(2, 1fr); }
+  .manager-grid { grid-template-columns: 1fr; }
+  .manager-card:nth-child(odd) { border-right: none; }
+  .manager-card:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+  .manager-card { padding: 28px; }
+  .manager-quote p { font-size: 18px; }
+
+  .culture-section > div { grid-template-columns: 1fr; gap: 40px; }
+  .proof-grid { grid-template-columns: 1fr; }
+
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Giftl<em>-AI</em></a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#manager">Manager</a></li>
+    <li><a href="#knows">How it knows them</a></li>
+    <li><a href="#download" class="nav-cta">Download</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-rings">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+  </div>
+
+  <p class="hero-eyebrow">✦ &nbsp; AI-Powered Gift Finder</p>
+
+  <h1 class="hero-title serif">
+    The gift they<br>
+    <em>actually</em> want.
+  </h1>
+
+  <p class="hero-sub">
+    Giftl-AI learns what they love — their hobbies, favourite cuisines, go-to brands, dream destinations — and finds gifts that actually match who they are.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">
+      <span>&#63743;</span> Download for iOS
+    </a>
+    <a href="#how" class="btn-ghost">See how it works →</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- ── PHONE MOCKUP ──────────────────────────────────── -->
+<div class="mockup-section">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-header">
+          <span class="phone-logo serif">Giftl<em style="font-style:italic">-AI</em></span>
+          <div class="phone-dots">
+            <div class="phone-dot active"></div>
+            <div class="phone-dot"></div>
+            <div class="phone-dot"></div>
+          </div>
+        </div>
+        <div class="phone-content">
+          <p class="phone-label">Step 2 of 3</p>
+          <h2 class="phone-title serif">Tell us about them</h2>
+          <p class="phone-sub">The more you share, the better the match.</p>
+
+          <p style="font-size:10px;color:var(--muted);margin-bottom:8px;font-family:var(--sans)">Hobbies &amp; interests</p>
+          <div class="chip-row">
+            <span class="chip active">🍳 Cooking</span>
+            <span class="chip active">✈️ Travel</span>
+            <span class="chip">🎮 Gaming</span>
+            <span class="chip active">📚 Reading</span>
+            <span class="chip">🧘 Yoga</span>
+          </div>
+
+          <div style="height:1px;background:var(--border);margin:12px 0;"></div>
+
+          <p style="font-size:10px;color:var(--muted);margin-bottom:8px;font-family:var(--sans)">Favourite cuisine</p>
+          <div class="chip-row">
+            <span class="chip active">🍜 Japanese</span>
+            <span class="chip">🍕 Italian</span>
+            <span class="chip active">🌮 Mexican</span>
+            <span class="chip">🫕 Indian</span>
+          </div>
+
+          <div style="height:1px;background:var(--border);margin:12px 0;"></div>
+
+          <p style="font-size:10px;color:var(--muted);margin-bottom:8px;font-family:var(--sans)">Go-to brands</p>
+          <div class="chip-row">
+            <span class="chip active">Nike</span>
+            <span class="chip">Zara</span>
+            <span class="chip active">Aesop</span>
+            <span class="chip">Levi's</span>
+          </div>
+
+          <div style="margin-top:16px;" class="phone-btn">✦ &nbsp; Find the perfect gifts</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-glow"></div>
+  </div>
+</div>
+
+<!-- ── MARQUEE ───────────────────────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <span class="marquee-item">Matched to their hobbies <span class="dot"></span></span>
+    <span class="marquee-item">Favourite cuisines <span class="dot"></span></span>
+    <span class="marquee-item">Go-to clothing brands <span class="dot"></span></span>
+    <span class="marquee-item">Dream destinations <span class="dot"></span></span>
+    <span class="marquee-item">Birthday · Anniversary · Graduation <span class="dot"></span></span>
+    <span class="marquee-item">Gift calendar reminders <span class="dot"></span></span>
+    <span class="marquee-item">10,000+ curated products <span class="dot"></span></span>
+    <span class="marquee-item">💐 Partner reminders — coming soon <span class="dot"></span></span>
+    <span class="marquee-item">Matched to their hobbies <span class="dot"></span></span>
+    <span class="marquee-item">Favourite cuisines <span class="dot"></span></span>
+    <span class="marquee-item">Go-to clothing brands <span class="dot"></span></span>
+    <span class="marquee-item">Dream destinations <span class="dot"></span></span>
+    <span class="marquee-item">Birthday · Anniversary · Graduation <span class="dot"></span></span>
+    <span class="marquee-item">Gift calendar reminders <span class="dot"></span></span>
+    <span class="marquee-item">10,000+ curated products <span class="dot"></span></span>
+    <span class="marquee-item">💐 Partner reminders — coming soon <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────── -->
+<div class="steps-section" id="how">
+  <div>
+    <p class="section-eyebrow reveal">How it works</p>
+    <h2 class="section-title reveal reveal-delay-1">Three steps to the<br><em>perfect gift</em></h2>
+    <p class="section-body reveal reveal-delay-2">We built Giftl-AI around one idea: the best gift comes from actually knowing the person — not just their name and age.</p>
+
+    <div class="steps-grid">
+      <div class="step reveal">
+        <span class="step-number">01</span>
+        <span class="step-icon">🧑</span>
+        <h3 class="step-title serif">Tell us who they are</h3>
+        <p class="step-body">Hobbies, favourite foods, go-to brands, dream destinations, life phase — the more you share, the sharper the recommendation. All optional, no pressure.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <span class="step-number">02</span>
+        <span class="step-icon">✦</span>
+        <h3 class="step-title serif">AI does the matching</h3>
+        <p class="step-body">Our engine scores 10,000+ products against their lifestyle profile — filtering by budget, personality, and the occasion simultaneously.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="step-number">03</span>
+        <span class="step-icon">🎁</span>
+        <h3 class="step-title serif">Shop with confidence</h3>
+        <p class="step-body">Browse ranked results with a match score and a plain-English reason for each pick. Tap through to buy in seconds.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ──────────────────────────────────────── -->
+<section class="features-section" id="features">
+  <p class="section-eyebrow reveal">Features</p>
+  <h2 class="section-title reveal reveal-delay-1">Everything you need to<br><em>never miss again</em></h2>
+
+  <div class="features-grid" style="margin-top:64px;">
+    <div class="feature reveal">
+      <span class="feature-icon">🎯</span>
+      <h3 class="feature-title serif">Smart match scoring</h3>
+      <p class="feature-body">Every recommendation comes with a percentage match and a plain-English reason. You see exactly why a gift fits, not just what it is.</p>
+      <span class="feature-tag">AI-powered</span>
+    </div>
+
+    <div class="feature reveal reveal-delay-1">
+      <span class="feature-icon">📅</span>
+      <h3 class="feature-title serif">Gift calendar</h3>
+      <p class="feature-body">Add birthdays, anniversaries, and occasions manually or sync directly from your iPhone calendar. Never scramble for a gift last minute again.</p>
+      <span class="feature-tag">Reminders</span>
+    </div>
+
+    <div class="feature reveal">
+      <span class="feature-icon">🔔</span>
+      <h3 class="feature-title serif">Custom reminders</h3>
+      <p class="feature-body">Set reminders per event — a month before, a week before, even the day of. Configure different schedules for different people.</p>
+      <span class="feature-tag">Notifications</span>
+    </div>
+
+    <div class="feature reveal reveal-delay-1">
+      <span class="feature-icon">🌍</span>
+      <h3 class="feature-title serif">Lifestyle-aware matching</h3>
+      <p class="feature-body">Goes beyond age and gender. Favourite cuisines, clothing brands, vacation styles, and hobbies all feed directly into the recommendation engine.</p>
+      <span class="feature-tag">Personalised</span>
+    </div>
+
+    <div class="feature reveal">
+      <span class="feature-icon">💳</span>
+      <h3 class="feature-title serif">Any budget</h3>
+      <p class="feature-body">From thoughtful under-$30 finds to luxury splurges. The budget slider filters the entire database so every result is within reach.</p>
+      <span class="feature-tag">Flexible</span>
+    </div>
+
+    <div class="feature reveal reveal-delay-1">
+      <span class="feature-icon">🔐</span>
+      <h3 class="feature-title serif">Sign in with Apple or Google</h3>
+      <p class="feature-body">Your gift lists, calendar events, and preferences sync securely across devices. Nothing is shared or sold.</p>
+      <span class="feature-tag">Private</span>
+    </div>
+
+    <!-- Coming Soon — full width card -->
+    <div class="feature coming-soon reveal" style="border-radius:0; border-left:none; border-right:none; border-bottom:none;">
+      <div class="coming-soon-inner">
+        <div>
+          <span class="coming-soon-badge">Coming Soon</span>
+          <h3 class="feature-title serif" style="font-size:24px; margin-bottom:12px;">
+            Never forget your partner — ever again.
+          </h3>
+          <p class="feature-body" style="font-size:15px; max-width:460px;">
+            Giftl-AI quietly tracks how long it's been since your significant other received a gift or flowers. When it's been a while, we nudge you with a perfectly timed reminder — and a curated suggestion ready to send in seconds.
+          </p>
+          <p class="feature-body" style="margin-top:12px; font-size:14px; max-width:440px;">
+            Random acts of love, made effortless. No occasion needed — just a reminder that someone's worth thinking about on an ordinary Tuesday.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+            <span class="feature-tag" style="margin-top:0;">💐 Flower delivery</span>
+            <span class="feature-tag" style="margin-top:0;">🎁 Surprise gifts</span>
+            <span class="feature-tag" style="margin-top:0;">⏱️ Smart timing</span>
+            <span class="feature-tag" style="margin-top:0;">❤️ Relationship mode</span>
+          </div>
+        </div>
+
+        <!-- Animated notification previews -->
+        <div class="coming-soon-notifications">
+          <div class="notif-card">
+            <div class="notif-icon">💐</div>
+            <div class="notif-text">
+              <div class="notif-app">Giftl-AI</div>
+              <div class="notif-title">It's been 6 weeks since Sarah got flowers</div>
+              <div class="notif-body">A surprise bouquet from Bloom & Wild arrives tomorrow — want us to send one?</div>
+            </div>
+            <div class="notif-time">now</div>
+          </div>
+          <div class="notif-card">
+            <div class="notif-icon">🎁</div>
+            <div class="notif-text">
+              <div class="notif-app">Giftl-AI</div>
+              <div class="notif-title">Random act of love suggestion</div>
+              <div class="notif-body">Based on her interests: a silk sleep mask, delivered tomorrow. 94% match.</div>
+            </div>
+            <div class="notif-time">2m ago</div>
+          </div>
+          <div class="notif-card">
+            <div class="notif-icon">✦</div>
+            <div class="notif-text">
+              <div class="notif-app">Giftl-AI</div>
+              <div class="notif-title">Time for a little something?</div>
+              <div class="notif-body">It's been a while. We found 3 thoughtful ideas under $40, ready to order.</div>
+            </div>
+            <div class="notif-time">1h ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MANAGER ───────────────────────────────────────── -->
+<section class="manager-section" id="manager">
+  <div class="manager-intro">
+    <p class="section-eyebrow reveal">Inside the Manager</p>
+    <h2 class="section-title reveal reveal-delay-1">
+      More than a finder.<br>
+      <em>A memory for the people<br>you love.</em>
+    </h2>
+    <p class="section-body reveal reveal-delay-2">
+      Behind every great gift is a thousand small things you'd otherwise have to remember — what they're into right now, the dates that matter, the things you've already given, the ideas you keep meaning to circle back to. The Manager holds all of it for you, so the next thoughtful gift is never starting from scratch.
+    </p>
+  </div>
+
+  <!-- Numbered pillar strip — a quick visual TOC -->
+  <div class="manager-pillars reveal reveal-delay-2">
+    <div class="pillar">
+      <span class="pillar-num">01</span>
+      <span class="pillar-label">Profiles</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">02</span>
+      <span class="pillar-label">Calendar</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">03</span>
+      <span class="pillar-label">Wishlists</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">04</span>
+      <span class="pillar-label">Bookmarks</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">05</span>
+      <span class="pillar-label">History</span>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">06</span>
+      <span class="pillar-label">Insights</span>
+    </div>
+  </div>
+
+  <!-- Detailed pillar cards -->
+  <div class="manager-grid">
+
+    <div class="manager-card reveal">
+      <span class="manager-card-num">01 · Profiles</span>
+      <span class="manager-card-icon">👥</span>
+      <h3 class="manager-card-title serif">A profile for everyone you give to</h3>
+      <p class="manager-card-body">
+        Build a rich profile for each person — relationship, age, hobbies, life phases, favourite cuisines, go-to brands, dream destinations. Add your own custom tags for anything we missed; they become chip options on every other profile too.
+      </p>
+      <div class="manager-card-meta">
+        <span>Hobbies</span>
+        <span>Brands</span>
+        <span>Custom tags</span>
+      </div>
+    </div>
+
+    <div class="manager-card reveal reveal-delay-1">
+      <span class="manager-card-num">02 · Calendar</span>
+      <span class="manager-card-icon">📅</span>
+      <h3 class="manager-card-title serif">Every date that matters, in one place</h3>
+      <p class="manager-card-body">
+        Birthdays, anniversaries, Mother's Day, half-birthdays, "quitting anniversaries" — preset and custom occasions live together on one calendar. Smart reminders trigger weeks ahead so you never gift in a panic.
+      </p>
+      <div class="manager-card-meta">
+        <span>iOS sync</span>
+        <span>Custom occasions</span>
+        <span>Reminders</span>
+      </div>
+    </div>
+
+    <div class="manager-card reveal">
+      <span class="manager-card-num">03 · Wishlists</span>
+      <span class="manager-card-icon">🔖</span>
+      <h3 class="manager-card-title serif">Lists that mix everything you'd save</h3>
+      <p class="manager-card-body">
+        Per-person or per-occasion wishlists hold three kinds of items: products from our catalogue, your own free-text gift ideas, and external links to anything on the web. Drag to reorder, edit notes, attach prices.
+      </p>
+      <div class="manager-card-meta">
+        <span>Products</span>
+        <span>Ideas</span>
+        <span>Links</span>
+      </div>
+    </div>
+
+    <div class="manager-card reveal reveal-delay-1">
+      <span class="manager-card-num">04 · Bookmarks</span>
+      <span class="manager-card-icon">⭐</span>
+      <h3 class="manager-card-title serif">Save anything the finder shows you</h3>
+      <p class="manager-card-body">
+        Every product card in the gift finder has a bookmark button and a wishlist button. Tap one to save the idea against a specific person and occasion — your shortlist builds itself as you browse.
+      </p>
+      <div class="manager-card-meta">
+        <span>One-tap save</span>
+        <span>Per-occasion</span>
+      </div>
+    </div>
+
+    <div class="manager-card reveal">
+      <span class="manager-card-num">05 · Gift history</span>
+      <span class="manager-card-icon">⟲</span>
+      <h3 class="manager-card-title serif">A record of every gift you've given</h3>
+      <p class="manager-card-body">
+        Once an occasion is marked ready, it lives in history forever — with a name, a price, a star rating, quick-tag reviews, your notes, and photos you snap of the moment they unwrap it.
+      </p>
+      <div class="manager-card-meta">
+        <span>Ratings</span>
+        <span>Photos</span>
+        <span>Reviews</span>
+      </div>
+    </div>
+
+    <div class="manager-card reveal reveal-delay-1">
+      <span class="manager-card-num">06 · Insights</span>
+      <span class="manager-card-icon">💡</span>
+      <h3 class="manager-card-title serif">Patterns you'd never spot on your own</h3>
+      <p class="manager-card-body">
+        Once a person has a few rated gifts, Giftl-AI surfaces the patterns — <em>"Sarah rates floral-scented gifts 4.8★ on average"</em>, or <em>"avoid repeating the same category — that direction averages 2.1★"</em>. Soft, useful nudges, not loud suggestions.
+      </p>
+      <div class="manager-card-meta">
+        <span>Pattern detection</span>
+        <span>Gentle nudges</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Closing pull-quote -->
+  <div class="manager-quote reveal">
+    <p>
+      From the moment you create your first profile, Giftl-AI starts learning.<br>
+      Every gift, every rating, every list — <em>sharpens the next one.</em>
+    </p>
+    <span class="gold-line"></span>
+  </div>
+</section>
+
+<!-- ── LIFESTYLE SECTION ──────────────────────────────── -->
+<div class="culture-section" id="knows">
+  <div>
+    <div>
+      <p class="section-eyebrow reveal">How it knows them</p>
+      <h2 class="section-title reveal reveal-delay-1">Gifts shaped by<br><em>how they actually live</em></h2>
+      <p class="section-body reveal reveal-delay-2">
+        Most apps ask for a name and a budget. Giftl-AI asks the questions that actually matter — what they eat, what they wear, where they travel, and what they do on a Sunday morning.
+      </p>
+
+      <div class="culture-tags reveal reveal-delay-3">
+        <span class="culture-tag highlight">🍜 Japanese food lover</span>
+        <span class="culture-tag highlight">🏔️ Outdoors &amp; hiking</span>
+        <span class="culture-tag">📚 Big reader</span>
+        <span class="culture-tag highlight">🎨 Into art &amp; crafts</span>
+        <span class="culture-tag">🧘 Yoga &amp; wellness</span>
+        <span class="culture-tag highlight">✈️ Frequent traveller</span>
+        <span class="culture-tag">🎮 Gamer</span>
+        <span class="culture-tag highlight">🌿 Sustainable living</span>
+        <span class="culture-tag">☕ Serious coffee person</span>
+        <span class="culture-tag">🏋️ Gym regular</span>
+        <span class="culture-tag highlight">🐾 Dog parent</span>
+        <span class="culture-tag">🍷 Wine enthusiast</span>
+      </div>
+    </div>
+
+    <div class="culture-right reveal reveal-delay-2">
+      <div class="culture-card">
+        <span class="culture-card-icon">👗</span>
+        <h4 class="culture-card-title serif">Favourite brands</h4>
+        <p class="culture-card-body">Tell us their go-to labels — Nike, Aesop, Zara, Levi's — and we match gift style to brand aesthetic.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-card-icon">🍽️</span>
+        <h4 class="culture-card-title serif">Favourite cuisines</h4>
+        <p class="culture-card-body">Loves Japanese food? We'll find a matcha set, not a generic hamper. Cuisine tells us more than people think.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-card-icon">🗺️</span>
+        <h4 class="culture-card-title serif">Dream destinations</h4>
+        <p class="culture-card-body">An Italy obsessive gets a pasta-making kit. A beach person gets linen and sun care. Travel shapes taste.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-card-icon">🎯</span>
+        <h4 class="culture-card-title serif">Life phase signals</h4>
+        <p class="culture-card-body">New parent, just moved, started a side hustle — life moments unlock a whole different tier of thoughtful.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────── -->
+<section class="proof-section">
+  <p class="section-eyebrow reveal">Early users</p>
+  <h2 class="section-title reveal reveal-delay-1">They found the<br><em>perfect gift</em></h2>
+
+  <div class="proof-grid">
+    <div class="proof-card reveal">
+      <div class="proof-stars">★★★★★</div>
+      <p class="proof-quote">"I told it she loves Japanese food and hiking. It suggested a matcha ceremony set I never would have thought of. She cried. Actual tears."</p>
+      <div class="proof-author">
+        <div class="proof-avatar">J</div>
+        <div>
+          <div class="proof-name">James R.</div>
+          <div class="proof-handle">Amsterdam, NL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-card reveal reveal-delay-1">
+      <div class="proof-stars">★★★★★</div>
+      <p class="proof-quote">"I always panic-buy. Giftl-AI reminded me a month before my parents' anniversary and had ten perfect ideas ready. Used it immediately."</p>
+      <div class="proof-author">
+        <div class="proof-avatar">M</div>
+        <div>
+          <div class="proof-name">Marcus T.</div>
+          <div class="proof-handle">Berlin, DE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-card reveal reveal-delay-2">
+      <div class="proof-stars">★★★★★</div>
+      <p class="proof-quote">"The match scores are genius. Knowing a gift is a 94% match for my friend's profile made me actually confident hitting buy."</p>
+      <div class="proof-author">
+        <div class="proof-avatar">P</div>
+        <div>
+          <div class="proof-name">Priya S.</div>
+          <div class="proof-handle">London, UK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────── -->
+<div class="cta-section" id="download">
+  <h2 class="cta-title serif reveal">
+    Never give a<br><em>bad gift again.</em>
+  </h2>
+  <p class="cta-sub reveal reveal-delay-1">
+    Giftl-AI is free to download. Find your first perfect gift in under two minutes.
+  </p>
+  <div class="cta-badges reveal reveal-delay-2">
+    <a href="#" class="store-badge">
+      <span class="store-badge-icon">&#63743;</span>
+      <div class="store-badge-text">
+        <small>Download on the</small>
+        <span>App Store</span>
+      </div>
+    </a>
+    <a href="#" class="store-badge">
+      <span class="store-badge-icon">▶</span>
+      <div class="store-badge-text">
+        <small>Get it on</small>
+        <span>Google Play</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <span class="footer-logo">Giftl<em>-AI</em></span>
+  <ul class="footer-links">
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Service</a></li>
+    <li><a href="#">Affiliate Disclosure</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Giftl-AI</span>
+</footer>
+
+<script>
+// ── Sticky nav ──────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Scroll reveal ────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Culture tag hover shimmer ─────────────────────────
+document.querySelectorAll('.culture-tag').forEach(tag => {
+  tag.addEventListener('mouseenter', () => {
+    tag.style.transition = 'all 0.25s';
+  });
+});
+</script>
+</body>
+</html>
