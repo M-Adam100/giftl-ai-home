@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Giftl-AI</title>
+<meta name="description" content="How Giftl-AI collects, uses, and protects your personal data, and the rights you have over it.">
+<meta name="theme-color" content="#0F0D0A">
+<link rel="canonical" href="https://giftl-ai.com/privacy">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Privacy Policy — Giftl-AI">
+<meta property="og:description" content="How Giftl-AI collects, uses, and protects your personal data, and the rights you have over it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://giftl-ai.com/privacy">
+
+<style>
+  :root {
+    --bg:        #0F0D0A;
+    --surface:   #161310;
+    --surface-2: #1A1714;
+    --surface-3: #1E1A15;
+    --border:    #2A2520;
+    --border-lt: #3A3530;
+    --gold:      #C9A96E;
+    --gold-lt:   #D8BC85;
+    --gold-dk:   #A88A50;
+    --text:      #F0EBE0;
+    --text-2:    #A09880;
+    --muted:     #7A7060;
+    --faint:     #4A4540;
+    --link:      #D8BC85;
+
+    --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+    --sans:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+    --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    position: absolute; top: -40px; left: 0;
+    background: var(--gold); color: var(--bg);
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    z-index: 1000;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* Header bar */
+  header.site {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 13, 10, 0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.site .wrap {
+    max-width: 1100px; margin: 0 auto;
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand .dot { color: var(--gold); }
+  nav.top { display: flex; gap: 20px; font-size: 13px; }
+  nav.top a {
+    color: var(--text-2); text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px; transition: color 0.15s, border-color 0.15s;
+  }
+  nav.top a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  nav.top a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* Page hero */
+  .hero {
+    max-width: 1100px; margin: 0 auto;
+    padding: 56px 24px 32px;
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 18px;
+  }
+  .lede {
+    color: var(--text-2);
+    font-size: clamp(15px, 2.2vw, 17px);
+    max-width: 640px;
+    line-height: 1.55;
+    margin: 0 0 22px;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 22px;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+  .meta-row strong { color: var(--text-2); font-weight: 500; }
+
+  /* Layout: TOC sidebar + main content */
+  .layout {
+    max-width: 1100px; margin: 0 auto;
+    padding: 24px 24px 96px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 56px;
+  }
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
+    aside.toc { position: static !important; margin-bottom: 32px; }
+  }
+
+  /* TOC */
+  aside.toc {
+    position: sticky; top: 88px;
+    align-self: start;
+    font-size: 13px;
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+  aside.toc::-webkit-scrollbar { width: 5px; }
+  aside.toc::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .toc-label {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 12px;
+  }
+  aside.toc ol {
+    list-style: none; padding: 0; margin: 0;
+    counter-reset: section;
+  }
+  aside.toc ol li {
+    counter-increment: section;
+    margin-bottom: 7px;
+    position: relative;
+    padding-left: 28px;
+  }
+  aside.toc ol li::before {
+    content: counter(section, decimal-leading-zero);
+    position: absolute; left: 0; top: 1px;
+    font-family: var(--mono);
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 0;
+  }
+  aside.toc a {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color 0.15s;
+    line-height: 1.4;
+    display: block;
+  }
+  aside.toc a:hover { color: var(--gold); }
+
+  @media (max-width: 880px) {
+    aside.toc {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      max-height: none;
+    }
+  }
+
+  /* Main content */
+  main.policy { max-width: 720px; }
+
+  section.chap {
+    margin-bottom: 56px;
+    scroll-margin-top: 90px;
+  }
+  section.chap header {
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: clamp(24px, 3.4vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold-lt);
+    letter-spacing: 0.005em;
+    margin: 28px 0 10px;
+  }
+  p, li {
+    color: var(--text);
+    margin: 0 0 14px;
+  }
+  p { line-height: 1.65; }
+  ul, ol { padding-left: 22px; margin: 0 0 18px; }
+  li { margin-bottom: 8px; }
+  ul li::marker { color: var(--gold); }
+  ol li::marker { color: var(--muted); font-family: var(--mono); font-size: 0.9em; }
+
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--text-2); }
+  code, .mono {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold-lt);
+    background: var(--surface);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  a { color: var(--link); text-decoration: underline; text-decoration-color: var(--gold-dk); text-underline-offset: 3px; }
+  a:hover { color: var(--gold); text-decoration-color: var(--gold); }
+
+  /* Callout */
+  .callout {
+    background: linear-gradient(180deg, rgba(201, 169, 110, 0.08), rgba(201, 169, 110, 0.02));
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    margin: 18px 0 22px;
+    border-radius: 4px;
+    color: var(--text-2);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .callout strong { color: var(--gold-lt); }
+
+  /* Definition table for data inventory */
+  .data-table {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin: 14px 0 24px;
+    overflow: hidden;
+  }
+  .data-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-row .k {
+    background: var(--surface);
+    padding: 14px 18px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 500;
+    border-right: 1px solid var(--border);
+  }
+  .data-row .v {
+    padding: 14px 18px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .data-row .v ul { margin-bottom: 0; padding-left: 18px; }
+  .data-row .v li { margin-bottom: 4px; font-size: 13.5px; }
+  @media (max-width: 600px) {
+    .data-row { grid-template-columns: 1fr; }
+    .data-row .k {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+  }
+
+  /* Footer */
+  footer.site {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 40px 24px 56px;
+    background: var(--surface);
+  }
+  footer.site .wrap {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 600px) { footer.site .wrap { grid-template-columns: 1fr; } }
+  footer.site .brand-foot {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  footer.site .brand-foot .dot { color: var(--gold); }
+  footer.site small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: block;
+  }
+  footer.site nav { display: flex; gap: 18px; font-size: 13px; }
+  footer.site nav a { color: var(--text-2); text-decoration: none; }
+  footer.site nav a:hover { color: var(--gold); }
+
+  /* Print styles */
+  @media print {
+    header.site, footer.site, aside.toc, .skip-link { display: none; }
+    body { background: white; color: black; }
+    .layout { display: block; padding: 0; max-width: 100%; }
+    main.policy { max-width: 100%; }
+    a { color: black; text-decoration: underline; }
+    h1, h2, h3 { color: black; }
+    .num { color: #888; }
+    .callout { border: 1px solid #ccc; background: #f8f8f8; color: #333; }
+    .data-row .k { background: #f8f8f8; color: #333; }
+    code, .mono { background: #f8f8f8; color: #333; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="/" class="brand">Giftl<span class="dot">·</span>AI</a>
+    <nav class="top">
+      <a href="/terms">Terms</a>
+      <a href="/privacy" class="active">Privacy</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Legal</div>
+  <h1>Privacy Policy</h1>
+  <p class="lede">
+    This policy explains what personal data Giftl-AI collects, why we collect it,
+    how we use and protect it, and the rights you have over it under the
+    EU General Data Protection Regulation (GDPR) and other applicable laws.
+  </p>
+  <div class="meta-row">
+    <span><strong>Effective date:</strong> [DATE — e.g. 1 July 2026]</span>
+    <span><strong>Last updated:</strong> [DATE]</span>
+    <span><strong>Version:</strong> 1.0</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <aside class="toc" aria-label="Table of contents">
+    <div class="toc-label">On this page</div>
+    <ol>
+      <li><a href="#controller">Who we are</a></li>
+      <li><a href="#scope">Scope of this policy</a></li>
+      <li><a href="#data">What data we collect</a></li>
+      <li><a href="#purposes">How we use your data</a></li>
+      <li><a href="#legal-bases">Legal bases (GDPR)</a></li>
+      <li><a href="#third-parties">Third parties &amp; processors</a></li>
+      <li><a href="#transfers">International transfers</a></li>
+      <li><a href="#retention">Retention &amp; deletion</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#tracking">Tracking &amp; analytics</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact &amp; complaints</a></li>
+    </ol>
+  </aside>
+
+  <main class="policy" id="main">
+
+    <section class="chap" id="controller">
+      <header>
+        <span class="num">§ 01</span>
+        <h2>Who we are</h2>
+      </header>
+      <p>
+        Giftl-AI (“<strong>Giftl-AI</strong>”, “<strong>we</strong>”, “<strong>us</strong>”,
+        or “<strong>our</strong>”) is operated by:
+      </p>
+      <div class="data-table">
+        <div class="data-row"><div class="k">Controller</div><div class="v">[LEGAL ENTITY NAME — e.g. <em>Ahmad Elharthi (sole trader)</em> or <em>Giftl-AI UG (haftungsbeschränkt)</em>]</div></div>
+        <div class="data-row"><div class="k">Address</div><div class="v">[STREET, POSTCODE CITY, GERMANY]</div></div>
+        <div class="data-row"><div class="k">Email</div><div class="v"><a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a></div></div>
+        <div class="data-row"><div class="k">Registration</div><div class="v">[Handelsregister number / VAT ID / “not applicable — sole trader”]</div></div>
+        <div class="data-row"><div class="k">Data Protection Officer</div><div class="v">We have not appointed a Data Protection Officer because our processing does not meet the thresholds in Art. 37 GDPR. For data protection matters, contact us at the email address above.</div></div>
+      </div>
+      <p>
+        We are the “controller” for personal data processed through the Giftl-AI iOS application
+        and our website at <a href="https://giftl-ai.com">giftl-ai.com</a> (together, the
+        “<strong>Service</strong>”).
+      </p>
+    </section>
+
+    <section class="chap" id="scope">
+      <header>
+        <span class="num">§ 02</span>
+        <h2>Scope of this policy</h2>
+      </header>
+      <p>
+        This policy applies to personal data processed through:
+      </p>
+      <ul>
+        <li>The Giftl-AI iOS application available on the Apple App Store;</li>
+        <li>The Giftl-AI website at <a href="https://giftl-ai.com">giftl-ai.com</a>;</li>
+        <li>Email and customer-support communications you send to us.</li>
+      </ul>
+      <p>
+        It does not apply to third-party websites, products, or services that we may link to
+        (such as retailers reached through affiliate links). Those are governed by their own
+        privacy policies, which we encourage you to read.
+      </p>
+    </section>
+
+    <section class="chap" id="data">
+      <header>
+        <span class="num">§ 03</span>
+        <h2>What data we collect</h2>
+      </header>
+      <p>
+        We collect only the data we need to run the Service. Different categories of data are
+        described below.
+      </p>
+
+      <h3>3.1 Account data</h3>
+      <p>When you create a Giftl-AI account, we collect:</p>
+      <ul>
+        <li><strong>Email address</strong> — used to sign you in and to send essential service messages.</li>
+        <li><strong>Display name</strong> — shown inside the app.</li>
+        <li><strong>Password</strong> — stored only as a salted, hashed value; we cannot read it.</li>
+        <li><strong>Authentication identifiers from sign-in providers</strong> — if you sign in
+          with Google or Apple, we receive the email address, name, and a stable user identifier
+          from those providers. We never receive your provider password.</li>
+      </ul>
+
+      <h3>3.2 Profile and gifting data you enter</h3>
+      <p>Inside the app you may create profiles for the people you give gifts to. This may include:</p>
+      <ul>
+        <li>The recipient's name, relationship to you, approximate age, and an avatar emoji or photo;</li>
+        <li>Their hobbies, life phases, favourite cuisines, brands, or destinations;</li>
+        <li>Upcoming occasions (birthdays, anniversaries, etc.) and dates;</li>
+        <li>Wishlists, bookmarks, and gift ideas you save;</li>
+        <li>Gift history — descriptions of gifts you have given, ratings, reviews, and (optionally) photos you attach.</li>
+      </ul>
+      <div class="callout">
+        <strong>Your responsibility.</strong> Profile data refers to <em>other people</em>.
+        You confirm that you have a legitimate reason to record this information (typically a personal
+        or family relationship) and that the people involved would reasonably expect you to do so.
+        You should not enter sensitive information (e.g. health or religious data) about others
+        without their awareness.
+      </div>
+
+      <h3>3.3 Device permissions you grant</h3>
+      <p>
+        The app requests the following iOS permissions. <strong>You can decline any of them and the
+        rest of the app will continue to work.</strong>
+      </p>
+      <div class="data-table">
+        <div class="data-row"><div class="k">Calendar</div><div class="v">Read-only access, used <strong>on your device only</strong> to detect birthdays and anniversaries you already have stored. Calendar contents are not transmitted to our servers.</div></div>
+        <div class="data-row"><div class="k">Photo library</div><div class="v">Used when you choose a profile picture or attach photos to a gift review. Only photos you select are accessed.</div></div>
+        <div class="data-row"><div class="k">Camera</div><div class="v">Used when you take a photo of a gift to attach to a review. We never use the camera in the background.</div></div>
+        <div class="data-row"><div class="k">Notifications</div><div class="v">Used to remind you about upcoming occasions. You can turn these off in iOS Settings at any time.</div></div>
+      </div>
+      <p>
+        Photos attached to gift reviews are currently stored <strong>locally on your device only</strong>,
+        in the app's private storage. They are not uploaded to our servers and are deleted when you
+        delete the corresponding gift or uninstall the app.
+      </p>
+
+      <h3>3.4 Usage and device data</h3>
+      <p>To operate the Service reliably, we collect limited technical data:</p>
+      <ul>
+        <li>App version, iOS version, device model (e.g. iPhone 14);</li>
+        <li>Anonymous diagnostic information about crashes and errors;</li>
+        <li>Approximate region inferred from your IP address (country level only — not precise location);</li>
+        <li>Aggregated usage statistics (e.g. number of searches performed) used to improve recommendations.</li>
+      </ul>
+      <p>
+        We do <strong>not</strong> use Apple's <em>App Tracking Transparency</em> framework
+        because we do not track you across other companies' apps or websites.
+      </p>
+
+      <h3>3.5 Communications</h3>
+      <p>
+        If you contact us by email or through an in-app form, we keep your message and our reply
+        so we can follow up.
+      </p>
+    </section>
+
+    <section class="chap" id="purposes">
+      <header>
+        <span class="num">§ 04</span>
+        <h2>How we use your data</h2>
+      </header>
+      <p>We use your personal data for the purposes below — and no others.</p>
+      <ul>
+        <li><strong>To provide the Service</strong> — running your account, syncing your data across devices, surfacing your saved profiles, occasions, and wishlists.</li>
+        <li><strong>To generate gift recommendations</strong> — matching the preferences you record (or that you input for a one-off search) against our product catalogue.</li>
+        <li><strong>To send you reminders</strong> — push notifications for upcoming occasions, if you have enabled them.</li>
+        <li><strong>To support and improve the Service</strong> — fixing bugs, monitoring stability, refining how the app behaves based on aggregated usage signals.</li>
+        <li><strong>To send essential service emails</strong> — password resets, security notices, material changes to these policies.</li>
+        <li><strong>To respond to your requests</strong> — replying to support emails or exercising your data-protection rights (see §9).</li>
+        <li><strong>To comply with legal obligations</strong> — including tax, accounting, and lawful requests from authorities.</li>
+      </ul>
+      <p>
+        We do <strong>not</strong> sell your personal data. We do <strong>not</strong> share it with
+        advertisers. We do <strong>not</strong> use it to train AI models.
+      </p>
+    </section>
+
+    <section class="chap" id="legal-bases">
+      <header>
+        <span class="num">§ 05</span>
+        <h2>Legal bases for processing (GDPR Art. 6)</h2>
+      </header>
+      <p>
+        If you are in the European Economic Area or the United Kingdom, we rely on the following
+        legal bases:
+      </p>
+      <ul>
+        <li><strong>Contract (Art. 6(1)(b))</strong> — for everything strictly needed to give you the Service you signed up for (account, profiles, wishlists, sync, gift history, recommendations).</li>
+        <li><strong>Legitimate interests (Art. 6(1)(f))</strong> — for security, abuse prevention, and limited aggregated analytics. Our legitimate interest is operating a safe and reliable product. You can object at any time (see §9).</li>
+        <li><strong>Consent (Art. 6(1)(a))</strong> — for push notifications and any optional in-app feature you turn on. You can withdraw consent at any time without affecting the lawfulness of prior processing.</li>
+        <li><strong>Legal obligation (Art. 6(1)(c))</strong> — for record-keeping required by tax, accounting, or other applicable law.</li>
+      </ul>
+    </section>
+
+    <section class="chap" id="third-parties">
+      <header>
+        <span class="num">§ 06</span>
+        <h2>Third parties &amp; processors</h2>
+      </header>
+      <p>
+        We use a small number of carefully chosen service providers to run the Service. Each of
+        them is bound by a data-processing agreement and may only process your data on our
+        instructions.
+      </p>
+      <div class="data-table">
+        <div class="data-row"><div class="k">Google (Firebase)</div><div class="v">Authentication (Sign in with Google), push-notification delivery, and crash diagnostics. Provided by Google Ireland Limited and Google LLC.</div></div>
+        <div class="data-row"><div class="k">Supabase</div><div class="v">Hosted PostgreSQL database used to store your profiles, occasions, wishlists, bookmarks, and gift history so that they sync across your devices. Provided by Supabase, Inc.</div></div>
+        <div class="data-row"><div class="k">Apple</div><div class="v">App Store distribution, Sign in with Apple, and Apple Push Notification service. Provided by Apple Distribution International Limited.</div></div>
+        <div class="data-row"><div class="k">Affiliate networks</div><div class="v">When you tap an outbound link to a retailer (e.g. Amazon, Awin partners), the retailer may receive a referrer code so we can be credited if you make a purchase. We do not pass your personal data to the retailer.</div></div>
+        <div class="data-row"><div class="k">Email provider</div><div class="v">[NAME — e.g. <em>Resend</em>] for transactional emails such as password resets and security notices.</div></div>
+      </div>
+      <p>
+        We will update this list when sub-processors change. We do not authorise these providers
+        to use your data for their own purposes.
+      </p>
+    </section>
+
+    <section class="chap" id="transfers">
+      <header>
+        <span class="num">§ 07</span>
+        <h2>International transfers</h2>
+      </header>
+      <p>
+        Some of our service providers are located outside the European Economic Area
+        (principally in the United States). Where data is transferred, we rely on:
+      </p>
+      <ul>
+        <li>The <strong>EU–U.S. Data Privacy Framework</strong>, where the provider is certified; and / or</li>
+        <li>The European Commission's <strong>Standard Contractual Clauses</strong> (Module 2: Controller to Processor);</li>
+        <li>Supplementary technical and organisational measures, including encryption in transit and at rest.</li>
+      </ul>
+      <p>
+        You can request a copy of the safeguards in place by contacting us
+        at <a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a>.
+      </p>
+    </section>
+
+    <section class="chap" id="retention">
+      <header>
+        <span class="num">§ 08</span>
+        <h2>Retention &amp; deletion</h2>
+      </header>
+      <p>We keep personal data only as long as we need it for the purposes set out in §4.</p>
+      <ul>
+        <li><strong>Account &amp; profile data</strong> — for as long as your account is active. You can delete your account from inside the app (Settings → Account → Delete account) or by emailing us at <a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a>. We will fulfil the request within 30 days.</li>
+        <li><strong>Gift photos</strong> — these are stored locally on your device. Deleting the gift, deleting your account, or uninstalling the app removes them.</li>
+        <li><strong>Diagnostic data</strong> — kept for up to 90 days, then aggregated or deleted.</li>
+        <li><strong>Support emails</strong> — kept for up to 24 months after the last reply, unless we need to keep them longer for a legal claim.</li>
+        <li><strong>Tax and accounting records</strong> — kept for the periods required by German law (typically 6–10 years).</li>
+      </ul>
+      <p>
+        When you delete your account, we delete your personal data from our active systems. Backups
+        may retain it for up to 35 additional days before being overwritten in the normal backup
+        rotation.
+      </p>
+    </section>
+
+    <section class="chap" id="rights">
+      <header>
+        <span class="num">§ 09</span>
+        <h2>Your rights</h2>
+      </header>
+      <p>Under the GDPR you have the following rights. We honour these rights for all users worldwide where lawful.</p>
+      <ul>
+        <li><strong>Access (Art. 15)</strong> — you can ask for a copy of the personal data we hold about you.</li>
+        <li><strong>Rectification (Art. 16)</strong> — you can correct inaccurate or incomplete data. Most fields are editable directly in the app.</li>
+        <li><strong>Erasure (Art. 17)</strong> — you can ask us to delete your data. You can also delete your account directly in the app.</li>
+        <li><strong>Restriction (Art. 18)</strong> — you can ask us to pause processing in certain circumstances.</li>
+        <li><strong>Data portability (Art. 20)</strong> — you can ask for a machine-readable copy of the data you provided to us.</li>
+        <li><strong>Objection (Art. 21)</strong> — you can object to processing based on our legitimate interests.</li>
+        <li><strong>Withdraw consent (Art. 7)</strong> — where we process data on the basis of consent, you can withdraw it at any time.</li>
+        <li><strong>Lodge a complaint</strong> — you can complain to your local data-protection authority (see §14).</li>
+      </ul>
+      <p>
+        To exercise any of these rights, email <a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a>.
+        We will respond within one month, as required by the GDPR. We may need to verify your identity
+        before acting.
+      </p>
+    </section>
+
+    <section class="chap" id="security">
+      <header>
+        <span class="num">§ 10</span>
+        <h2>Security</h2>
+      </header>
+      <p>
+        We protect your personal data with appropriate technical and organisational measures:
+      </p>
+      <ul>
+        <li>All connections to our servers use TLS 1.2 or higher;</li>
+        <li>Data at rest is encrypted by our database provider;</li>
+        <li>Passwords are stored as salted hashes (never in clear text);</li>
+        <li>Access to production systems is limited to authorised personnel and protected by multi-factor authentication;</li>
+        <li>We patch our dependencies regularly and review our code for security issues.</li>
+      </ul>
+      <p>
+        No system is perfectly secure. If you become aware of a vulnerability, please report it
+        to <a href="mailto:security@giftl-ai.com">security@giftl-ai.com</a>.
+      </p>
+    </section>
+
+    <section class="chap" id="children">
+      <header>
+        <span class="num">§ 11</span>
+        <h2>Children</h2>
+      </header>
+      <p>
+        Giftl-AI is not directed to children. You must be at least <strong>16 years old</strong> to
+        use the Service (or 13 if you reside outside the European Economic Area and the United
+        Kingdom). We do not knowingly collect personal data from children below the applicable age.
+        If you believe a child has provided us with personal data, contact us
+        at <a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a> and we will delete it.
+      </p>
+    </section>
+
+    <section class="chap" id="tracking">
+      <header>
+        <span class="num">§ 12</span>
+        <h2>Tracking, advertising &amp; analytics</h2>
+      </header>
+      <p>
+        We do <strong>not</strong> use any third-party advertising networks or cross-site tracking.
+        We do <strong>not</strong> set advertising identifiers (IDFA / IDFV) for tracking purposes
+        and therefore do not present an Apple <em>App Tracking Transparency</em> prompt.
+      </p>
+      <p>
+        We use limited first-party analytics inside the app (e.g. counting how often a feature is
+        used in aggregate) to make product decisions. We do not sell or share this data.
+      </p>
+      <p>
+        Affiliate links carry only a publisher identifier so the retailer can credit a referral.
+        They do not contain personal data about you.
+      </p>
+    </section>
+
+    <section class="chap" id="changes">
+      <header>
+        <span class="num">§ 13</span>
+        <h2>Changes to this policy</h2>
+      </header>
+      <p>
+        We may update this policy from time to time. If we make material changes, we will notify
+        you inside the app or by email at least 14 days before the changes take effect. Continuing
+        to use the Service after the new version takes effect means you accept the updated policy.
+      </p>
+      <p>The current version and effective date are shown at the top of this page.</p>
+    </section>
+
+    <section class="chap" id="contact">
+      <header>
+        <span class="num">§ 14</span>
+        <h2>Contact &amp; complaints</h2>
+      </header>
+      <p>For privacy questions or to exercise your rights:</p>
+      <div class="data-table">
+        <div class="data-row"><div class="k">By email</div><div class="v"><a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a></div></div>
+        <div class="data-row"><div class="k">By post</div><div class="v">[LEGAL ENTITY NAME]<br>[STREET, POSTCODE CITY, GERMANY]</div></div>
+      </div>
+      <p>
+        You also have the right to lodge a complaint with a data protection supervisory authority,
+        in particular in the EU Member State where you live, work, or where the alleged infringement
+        occurred. In Germany, the relevant authority is the <em>Landesbeauftragte für den
+        Datenschutz und die Informationsfreiheit Nordrhein-Westfalen</em>
+        (<a href="https://www.ldi.nrw.de">www.ldi.nrw.de</a>), though you may contact the authority
+        of any EU Member State.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="brand-foot">Giftl<span class="dot">·</span>AI</div>
+      <small>© [YEAR] [LEGAL ENTITY NAME]. All rights reserved.<br>Curated gift recommendations, made in Germany.</small>
+    </div>
+    <nav>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/imprint">Imprint</a>
+      <a href="mailto:support@giftl-ai.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

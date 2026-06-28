@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — Giftl-AI</title>
+<meta name="description" content="The rules that govern your use of Giftl-AI — what you can do, what we promise, and how disputes are handled.">
+<meta name="theme-color" content="#0F0D0A">
+<link rel="canonical" href="https://giftl-ai.com/terms">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Terms of Service — Giftl-AI">
+<meta property="og:description" content="The rules that govern your use of Giftl-AI — what you can do, what we promise, and how disputes are handled.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://giftl-ai.com/terms">
+
+<style>
+  :root {
+    --bg:        #0F0D0A;
+    --surface:   #161310;
+    --surface-2: #1A1714;
+    --surface-3: #1E1A15;
+    --border:    #2A2520;
+    --border-lt: #3A3530;
+    --gold:      #C9A96E;
+    --gold-lt:   #D8BC85;
+    --gold-dk:   #A88A50;
+    --text:      #F0EBE0;
+    --text-2:    #A09880;
+    --muted:     #7A7060;
+    --faint:     #4A4540;
+    --link:      #D8BC85;
+
+    --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+    --sans:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+    --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+
+  .skip-link {
+    position: absolute; top: -40px; left: 0;
+    background: var(--gold); color: var(--bg);
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    z-index: 1000;
+  }
+  .skip-link:focus { top: 0; }
+
+  header.site {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 13, 10, 0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.site .wrap {
+    max-width: 1100px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    font-family: var(--serif); font-size: 19px;
+    color: var(--text); text-decoration: none; letter-spacing: -0.01em;
+  }
+  .brand .dot { color: var(--gold); }
+  nav.top { display: flex; gap: 20px; font-size: 13px; }
+  nav.top a {
+    color: var(--text-2); text-decoration: none;
+    border-bottom: 1px solid transparent; padding-bottom: 2px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav.top a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  nav.top a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .hero { max-width: 1100px; margin: 0 auto; padding: 56px 24px 32px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: normal;
+    font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--text); margin: 0 0 18px;
+  }
+  .lede {
+    color: var(--text-2); font-size: clamp(15px, 2.2vw, 17px);
+    max-width: 640px; line-height: 1.55; margin: 0 0 22px;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 22px;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border); padding-top: 18px;
+  }
+  .meta-row strong { color: var(--text-2); font-weight: 500; }
+
+  .layout {
+    max-width: 1100px; margin: 0 auto;
+    padding: 24px 24px 96px;
+    display: grid; grid-template-columns: 240px 1fr; gap: 56px;
+  }
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
+    aside.toc { position: static !important; margin-bottom: 32px; }
+  }
+
+  aside.toc {
+    position: sticky; top: 88px; align-self: start;
+    font-size: 13px;
+    border-left: 1px solid var(--border); padding-left: 20px;
+    max-height: calc(100vh - 110px); overflow-y: auto;
+  }
+  aside.toc::-webkit-scrollbar { width: 5px; }
+  aside.toc::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .toc-label {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 12px;
+  }
+  aside.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: section; }
+  aside.toc ol li {
+    counter-increment: section; margin-bottom: 7px;
+    position: relative; padding-left: 28px;
+  }
+  aside.toc ol li::before {
+    content: counter(section, decimal-leading-zero);
+    position: absolute; left: 0; top: 1px;
+    font-family: var(--mono); font-size: 10px; color: var(--muted);
+  }
+  aside.toc a {
+    color: var(--text-2); text-decoration: none;
+    transition: color 0.15s; line-height: 1.4; display: block;
+  }
+  aside.toc a:hover { color: var(--gold); }
+
+  @media (max-width: 880px) {
+    aside.toc {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0; max-height: none;
+    }
+  }
+
+  main.policy { max-width: 720px; }
+
+  section.chap {
+    margin-bottom: 56px; scroll-margin-top: 90px;
+  }
+  section.chap header {
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border); padding-bottom: 14px;
+  }
+  .num {
+    font-family: var(--mono); font-size: 11px; color: var(--gold);
+    letter-spacing: 0.1em; display: block; margin-bottom: 6px;
+  }
+  h2 {
+    font-family: var(--serif); font-weight: normal;
+    font-size: clamp(24px, 3.4vw, 28px); line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--text); margin: 0;
+  }
+  h3 {
+    font-family: var(--sans); font-size: 15px; font-weight: 600;
+    color: var(--gold-lt); letter-spacing: 0.005em;
+    margin: 28px 0 10px;
+  }
+  p, li { color: var(--text); margin: 0 0 14px; }
+  p { line-height: 1.65; }
+  ul, ol { padding-left: 22px; margin: 0 0 18px; }
+  li { margin-bottom: 8px; }
+  ul li::marker { color: var(--gold); }
+  ol li::marker { color: var(--muted); font-family: var(--mono); font-size: 0.9em; }
+
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--text-2); }
+  code, .mono {
+    font-family: var(--mono); font-size: 13px;
+    color: var(--gold-lt); background: var(--surface);
+    padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border);
+  }
+
+  a { color: var(--link); text-decoration: underline;
+      text-decoration-color: var(--gold-dk); text-underline-offset: 3px; }
+  a:hover { color: var(--gold); text-decoration-color: var(--gold); }
+
+  .callout {
+    background: linear-gradient(180deg, rgba(201, 169, 110, 0.08), rgba(201, 169, 110, 0.02));
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px; margin: 18px 0 22px;
+    border-radius: 4px; color: var(--text-2);
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout strong { color: var(--gold-lt); }
+
+  .legal-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin: 14px 0 22px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .legal-block p { color: var(--text-2); margin-bottom: 12px; }
+  .legal-block p:last-child { margin-bottom: 0; }
+
+  /* Footer */
+  footer.site {
+    border-top: 1px solid var(--border); margin-top: 48px;
+    padding: 40px 24px 56px; background: var(--surface);
+  }
+  footer.site .wrap {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start;
+  }
+  @media (max-width: 600px) { footer.site .wrap { grid-template-columns: 1fr; } }
+  footer.site .brand-foot {
+    font-family: var(--serif); font-size: 17px; color: var(--text); margin-bottom: 8px;
+  }
+  footer.site .brand-foot .dot { color: var(--gold); }
+  footer.site small {
+    color: var(--muted); font-size: 12px; line-height: 1.6; display: block;
+  }
+  footer.site nav { display: flex; gap: 18px; font-size: 13px; }
+  footer.site nav a { color: var(--text-2); text-decoration: none; }
+  footer.site nav a:hover { color: var(--gold); }
+
+  @media print {
+    header.site, footer.site, aside.toc, .skip-link { display: none; }
+    body { background: white; color: black; }
+    .layout { display: block; padding: 0; max-width: 100%; }
+    main.policy { max-width: 100%; }
+    a { color: black; text-decoration: underline; }
+    h1, h2, h3 { color: black; }
+    .num { color: #888; }
+    .callout, .legal-block { border: 1px solid #ccc; background: #f8f8f8; color: #333; }
+    .legal-block p { color: #333; }
+    code, .mono { background: #f8f8f8; color: #333; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="/" class="brand">Giftl<span class="dot">·</span>AI</a>
+    <nav class="top">
+      <a href="/terms" class="active">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Legal</div>
+  <h1>Terms of Service</h1>
+  <p class="lede">
+    These terms govern your use of the Giftl-AI app and website. Reading them is worth a few minutes —
+    they cover what we promise, what we don't, and how we sort things out if something goes wrong.
+  </p>
+  <div class="meta-row">
+    <span><strong>Effective date:</strong> [DATE — e.g. 1 July 2026]</span>
+    <span><strong>Last updated:</strong> [DATE]</span>
+    <span><strong>Version:</strong> 1.0</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <aside class="toc" aria-label="Table of contents">
+    <div class="toc-label">On this page</div>
+    <ol>
+      <li><a href="#acceptance">Acceptance</a></li>
+      <li><a href="#eligibility">Who can use Giftl-AI</a></li>
+      <li><a href="#account">Your account</a></li>
+      <li><a href="#service">What the Service is</a></li>
+      <li><a href="#recommendations">About our recommendations</a></li>
+      <li><a href="#affiliates">Affiliate disclosure</a></li>
+      <li><a href="#third-parties">Third-party services</a></li>
+      <li><a href="#acceptable-use">Acceptable use</a></li>
+      <li><a href="#user-content">Your content</a></li>
+      <li><a href="#ip">Our intellectual property</a></li>
+      <li><a href="#fees">Fees &amp; purchases</a></li>
+      <li><a href="#warranty">Disclaimer of warranties</a></li>
+      <li><a href="#liability">Limitation of liability</a></li>
+      <li><a href="#indemnification">Indemnification</a></li>
+      <li><a href="#termination">Termination</a></li>
+      <li><a href="#changes">Changes to these terms</a></li>
+      <li><a href="#law">Governing law &amp; disputes</a></li>
+      <li><a href="#apple">Apple App Store terms</a></li>
+      <li><a href="#general">General provisions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </aside>
+
+  <main class="policy" id="main">
+
+    <section class="chap" id="acceptance">
+      <header>
+        <span class="num">§ 01</span>
+        <h2>Acceptance of these terms</h2>
+      </header>
+      <p>
+        These Terms of Service (“<strong>Terms</strong>”) form a binding agreement between you
+        and <strong>[LEGAL ENTITY NAME]</strong> (“<strong>Giftl-AI</strong>”, “<strong>we</strong>”,
+        “<strong>us</strong>”, or “<strong>our</strong>”). By downloading the Giftl-AI app, creating
+        an account, or otherwise using the Service, you confirm that you have read, understood,
+        and agree to be bound by these Terms and by our
+        <a href="/privacy">Privacy Policy</a>.
+      </p>
+      <p>
+        If you do not agree, please do not use the Service.
+      </p>
+    </section>
+
+    <section class="chap" id="eligibility">
+      <header>
+        <span class="num">§ 02</span>
+        <h2>Who can use Giftl-AI</h2>
+      </header>
+      <p>
+        You must be at least <strong>16 years old</strong> to use Giftl-AI if you reside in the
+        European Economic Area or the United Kingdom, or at least <strong>13 years old</strong>
+        elsewhere. By using the Service you confirm that you meet the applicable minimum age.
+      </p>
+      <p>
+        If you are using the Service in your capacity as an employee, contractor, or agent of
+        a business, you also represent that you have authority to bind that business to these Terms.
+      </p>
+      <p>
+        We may decline to provide the Service in certain countries or to certain users at our
+        reasonable discretion (for example, where required by export-control or sanctions laws).
+      </p>
+    </section>
+
+    <section class="chap" id="account">
+      <header>
+        <span class="num">§ 03</span>
+        <h2>Your account</h2>
+      </header>
+      <p>
+        To use most features you need to create an account. You can sign in by email or via Sign
+        in with Apple or Google.
+      </p>
+      <ul>
+        <li>You agree to provide accurate information and to keep it up to date.</li>
+        <li>You are responsible for keeping your password and sign-in method secure, and for everything that happens under your account.</li>
+        <li>Notify us promptly at <a href="mailto:security@giftl-ai.com">security@giftl-ai.com</a> if you suspect unauthorised use of your account.</li>
+        <li>You may delete your account at any time from inside the app (Settings → Account → Delete account) or by emailing <a href="mailto:support@giftl-ai.com">support@giftl-ai.com</a>.</li>
+      </ul>
+    </section>
+
+    <section class="chap" id="service">
+      <header>
+        <span class="num">§ 04</span>
+        <h2>What the Service is</h2>
+      </header>
+      <p>
+        Giftl-AI helps you plan and remember gifts for the people who matter to you. The Service
+        includes:
+      </p>
+      <ul>
+        <li>A profile manager for the people you give gifts to, with their preferences and important dates;</li>
+        <li>A gift finder that suggests products and ideas based on the information you provide;</li>
+        <li>Wishlists and bookmarks for saving ideas;</li>
+        <li>A history of gifts you have given, with optional ratings, reviews, and photos;</li>
+        <li>Reminders for upcoming occasions.</li>
+      </ul>
+      <p>
+        We may add, change, or remove features at any time. We aim to give you reasonable notice
+        of significant changes that affect you adversely.
+      </p>
+    </section>
+
+    <section class="chap" id="recommendations">
+      <header>
+        <span class="num">§ 05</span>
+        <h2>About our recommendations</h2>
+      </header>
+      <p>
+        Giftl-AI uses automated systems, including machine-learning techniques, to suggest products
+        and ideas based on inputs you provide. <strong>Our recommendations are suggestions, not
+        professional, medical, financial, legal, or personal advice.</strong> You alone decide
+        what to buy and for whom.
+      </p>
+      <p>
+        Pricing, availability, sizes, and product details shown in the app come from third parties
+        and may change at any time. Always confirm details on the retailer's own page before
+        purchasing.
+      </p>
+      <div class="callout">
+        <strong>Be thoughtful about how you describe people.</strong> The more sensitive the input
+        (e.g. health conditions, religious beliefs), the more careful you should be that you have
+        a legitimate reason to record it and that the recipient would reasonably expect you to.
+        Giftl-AI is not a substitute for asking someone what they actually want.
+      </div>
+    </section>
+
+    <section class="chap" id="affiliates">
+      <header>
+        <span class="num">§ 06</span>
+        <h2>Affiliate disclosure</h2>
+      </header>
+      <p>
+        <strong>Some links from Giftl-AI to retailers are affiliate links.</strong> If you click an
+        affiliate link and make a purchase, the retailer may pay us a small commission at no extra
+        cost to you. This includes (among others) the Amazon Associates programme and partners
+        within the Awin network.
+      </p>
+      <p>
+        Affiliate commissions help us keep the Service running and free for most users. They do
+        not influence the rankings we show you — recommendations are based on the matching
+        signals from your inputs, not on which retailer pays the highest commission.
+      </p>
+    </section>
+
+    <section class="chap" id="third-parties">
+      <header>
+        <span class="num">§ 07</span>
+        <h2>Third-party services and links</h2>
+      </header>
+      <p>
+        The Service relies on third parties (such as Apple, Google Firebase, and Supabase) to
+        provide authentication, push notifications, and data storage. Their handling of your data
+        is governed by our <a href="/privacy">Privacy Policy</a>.
+      </p>
+      <p>
+        When you tap an outbound link to a retailer or other third party, that site is operated
+        independently and has its own terms and privacy policy. We are not responsible for the
+        content, security, or practices of any third-party site, and including a link is not an
+        endorsement.
+      </p>
+    </section>
+
+    <section class="chap" id="acceptable-use">
+      <header>
+        <span class="num">§ 08</span>
+        <h2>Acceptable use</h2>
+      </header>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use the Service for any unlawful, harmful, or fraudulent purpose;</li>
+        <li>Upload content that infringes another person's rights, including intellectual-property and privacy rights;</li>
+        <li>Enter another person's sensitive personal data (such as health, religious, or political views) without a legitimate basis to do so;</li>
+        <li>Reverse-engineer, decompile, or attempt to extract the source code of the app, except where applicable law permits;</li>
+        <li>Probe, scan, or test the vulnerability of our systems without our written permission;</li>
+        <li>Use the Service to send spam, phishing, or other unsolicited communications;</li>
+        <li>Interfere with or disrupt the integrity or performance of the Service or the data it contains;</li>
+        <li>Use automated means (bots, scrapers) to access the Service except as expressly permitted by us;</li>
+        <li>Misuse referral or affiliate features in a way that is misleading or fraudulent.</li>
+      </ul>
+      <p>
+        We may suspend or terminate accounts that breach these rules.
+      </p>
+    </section>
+
+    <section class="chap" id="user-content">
+      <header>
+        <span class="num">§ 09</span>
+        <h2>Your content</h2>
+      </header>
+      <p>
+        “User Content” means anything you create or upload inside the Service — including profiles
+        you create for other people, occasions, wishlists, bookmarks, gift histories, ratings,
+        reviews, notes, and photos.
+      </p>
+      <p>
+        <strong>You own your User Content.</strong> You grant us a limited, worldwide, royalty-free
+        licence to host, store, transmit, and display your User Content solely for the purpose of
+        operating and improving the Service for you. We will not use your User Content for any
+        other purpose without your consent.
+      </p>
+      <p>
+        You confirm that you have the right to upload the User Content in question, that it does
+        not infringe anyone else's rights, and that you have a legitimate reason to record any
+        information about other people that is contained in it.
+      </p>
+      <p>
+        You can delete your User Content from the Service at any time. Deletion is effective in
+        active systems immediately; backups may retain a copy for a short window in the normal
+        rotation (see our <a href="/privacy#retention">Privacy Policy</a>).
+      </p>
+    </section>
+
+    <section class="chap" id="ip">
+      <header>
+        <span class="num">§ 10</span>
+        <h2>Our intellectual property</h2>
+      </header>
+      <p>
+        The Giftl-AI app, website, name, logo, product catalogue, recommendation system, and all
+        other materials we provide are owned by Giftl-AI or its licensors and are protected by
+        copyright, trademark, and other laws.
+      </p>
+      <p>
+        We grant you a limited, non-exclusive, non-transferable, revocable licence to use the
+        Service for your personal, non-commercial purposes, subject to these Terms. All rights
+        not expressly granted are reserved.
+      </p>
+      <p>
+        You may not copy, modify, distribute, publicly perform, or create derivative works of the
+        Service or any part of it, except as expressly permitted by these Terms or applicable law.
+      </p>
+    </section>
+
+    <section class="chap" id="fees">
+      <header>
+        <span class="num">§ 11</span>
+        <h2>Fees &amp; purchases</h2>
+      </header>
+      <p>
+        Giftl-AI is currently free to use. We may introduce optional paid features in the future.
+        If we do, we will tell you the price and the terms before you sign up, and the rules in
+        this section will apply.
+      </p>
+      <p>
+        Any paid features purchased through the App Store are billed by Apple under Apple's terms.
+        Refunds for App Store purchases are handled directly by Apple. If you live in the European
+        Union, you may have additional statutory rights of withdrawal, which we will not restrict.
+      </p>
+      <p>
+        Purchases from retailers reached via affiliate links are <strong>not</strong> made through
+        Giftl-AI — they are made directly with the retailer, subject to the retailer's own terms
+        and refund policy. We are not a party to that transaction.
+      </p>
+    </section>
+
+    <section class="chap" id="warranty">
+      <header>
+        <span class="num">§ 12</span>
+        <h2>Disclaimer of warranties</h2>
+      </header>
+      <p>
+        To the maximum extent permitted by law, the Service is provided “as is” and “as available”,
+        without warranties of any kind, express or implied. We do not warrant that the Service
+        will be uninterrupted, error-free, secure, free from viruses, or that any defects will
+        be corrected.
+      </p>
+      <p>
+        We do not warrant the accuracy, completeness, or reliability of any recommendations,
+        product descriptions, pricing, availability, or other content provided by us or by third
+        parties. Always verify details with the retailer before purchasing.
+      </p>
+      <p>
+        <strong>Nothing in this section limits any statutory rights that you have as a consumer
+        and that cannot be excluded under applicable law.</strong>
+      </p>
+    </section>
+
+    <section class="chap" id="liability">
+      <header>
+        <span class="num">§ 13</span>
+        <h2>Limitation of liability</h2>
+      </header>
+      <p>
+        To the maximum extent permitted by law, in no event will Giftl-AI, its directors,
+        employees, or contractors be liable for any indirect, incidental, special, consequential,
+        or punitive damages, including loss of profits, data, goodwill, or other intangible
+        losses, arising out of or in connection with your use of (or inability to use) the
+        Service.
+      </p>
+      <p>
+        Our total liability for any direct damages arising out of or in connection with these
+        Terms or the Service is limited to the greater of (a) the amount you have paid us for the
+        Service in the 12 months preceding the event giving rise to liability, or (b) one hundred
+        euros (€100).
+      </p>
+      <div class="callout">
+        <strong>For users in Germany and the EU.</strong> Nothing in this section limits or
+        excludes our liability where it cannot lawfully be limited or excluded — including
+        liability for death or personal injury caused by our negligence, fraud or fraudulent
+        misrepresentation, or any other liability that cannot be excluded under mandatory
+        consumer-protection law. Our liability for breach of a material contractual obligation
+        (<em>wesentliche Vertragspflicht</em>) caused by ordinary negligence is limited to the
+        damage typically foreseeable at the time the contract was concluded.
+      </div>
+    </section>
+
+    <section class="chap" id="indemnification">
+      <header>
+        <span class="num">§ 14</span>
+        <h2>Indemnification</h2>
+      </header>
+      <p>
+        To the extent permitted by law, you agree to defend, indemnify, and hold harmless
+        Giftl-AI and its directors, employees, and contractors from and against any claims,
+        liabilities, damages, losses, and expenses (including reasonable legal fees) arising out
+        of or in any way connected with: (a) your breach of these Terms; (b) your User Content;
+        (c) your violation of any applicable law; or (d) your violation of any third party's
+        rights.
+      </p>
+    </section>
+
+    <section class="chap" id="termination">
+      <header>
+        <span class="num">§ 15</span>
+        <h2>Termination</h2>
+      </header>
+      <p>
+        You can stop using the Service and delete your account at any time.
+      </p>
+      <p>
+        We may suspend or terminate your access to the Service if you materially breach these
+        Terms, if we are required to by law, or if continuing to provide the Service to you
+        would put us or other users at unreasonable risk. Where it is reasonable to do so, we
+        will notify you beforehand and give you an opportunity to fix the issue.
+      </p>
+      <p>
+        Sections that by their nature should survive termination — including those on
+        intellectual property, disclaimers, liability, indemnification, governing law, and the
+        Apple App Store terms — will continue to apply after termination.
+      </p>
+    </section>
+
+    <section class="chap" id="changes">
+      <header>
+        <span class="num">§ 16</span>
+        <h2>Changes to these Terms</h2>
+      </header>
+      <p>
+        We may update these Terms from time to time. If we make material changes, we will notify
+        you inside the app or by email at least 14 days before they take effect. Continuing to
+        use the Service after the new version takes effect means you accept the updated Terms.
+        If you do not agree, you can stop using the Service and delete your account.
+      </p>
+    </section>
+
+    <section class="chap" id="law">
+      <header>
+        <span class="num">§ 17</span>
+        <h2>Governing law &amp; disputes</h2>
+      </header>
+      <p>
+        These Terms are governed by the laws of the <strong>Federal Republic of Germany</strong>,
+        excluding its conflict-of-laws rules and the United Nations Convention on Contracts for
+        the International Sale of Goods.
+      </p>
+      <p>
+        Where you are a consumer with habitual residence in another EU Member State, you also
+        benefit from the mandatory consumer-protection provisions of the law of your country of
+        residence.
+      </p>
+      <p>
+        Disputes arising out of or in connection with these Terms will be subject to the
+        non-exclusive jurisdiction of the courts of <strong>[CITY, GERMANY]</strong>. Consumers
+        may also bring proceedings in the courts where they live.
+      </p>
+      <p>
+        The European Commission provides a platform for online dispute resolution at
+        <a href="https://ec.europa.eu/consumers/odr">ec.europa.eu/consumers/odr</a>. We are not
+        obliged and not willing to participate in dispute-resolution proceedings before a
+        consumer arbitration board.
+      </p>
+    </section>
+
+    <section class="chap" id="apple">
+      <header>
+        <span class="num">§ 18</span>
+        <h2>Apple App Store — additional terms</h2>
+      </header>
+      <p>
+        The following terms apply when you have downloaded the Giftl-AI app from the Apple App
+        Store. They are required by Apple and override anything in these Terms to the extent of
+        any conflict.
+      </p>
+      <div class="legal-block">
+        <p>
+          <strong>(a) Acknowledgement.</strong> These Terms are concluded between you and
+          Giftl-AI only, and not with Apple Inc. (“<strong>Apple</strong>”). Giftl-AI alone — not
+          Apple — is responsible for the app and its content.
+        </p>
+        <p>
+          <strong>(b) Scope of licence.</strong> The licence granted to you for the app is a
+          limited, non-transferable licence to use the app on any Apple-branded products that
+          you own or control, and as permitted by the Usage Rules set out in the Apple Media
+          Services Terms and Conditions, except that the app may be accessed and used by other
+          accounts associated with the purchaser via Family Sharing or volume purchasing.
+        </p>
+        <p>
+          <strong>(c) Maintenance and support.</strong> Giftl-AI alone is responsible for
+          providing any maintenance and support services for the app. Apple has no obligation
+          whatsoever to furnish maintenance or support services with respect to the app.
+        </p>
+        <p>
+          <strong>(d) Warranty.</strong> Giftl-AI alone is responsible for any product warranties,
+          whether express or implied by law, to the extent not effectively disclaimed. In the
+          event of any failure of the app to conform to any applicable warranty, you may notify
+          Apple, and Apple will refund the purchase price (if any) for the app to you. To the
+          maximum extent permitted by applicable law, Apple will have no other warranty
+          obligation whatsoever with respect to the app.
+        </p>
+        <p>
+          <strong>(e) Product claims.</strong> Giftl-AI, not Apple, is responsible for addressing
+          any claims by you or any third party relating to the app or your possession and/or
+          use of it, including but not limited to: (i) product-liability claims; (ii) any claim
+          that the app fails to conform to any applicable legal or regulatory requirement; and
+          (iii) claims arising under consumer-protection, privacy, or similar legislation.
+        </p>
+        <p>
+          <strong>(f) Intellectual-property rights.</strong> In the event of any third-party
+          claim that the app or your possession and use of the app infringes that third party's
+          intellectual-property rights, Giftl-AI, not Apple, will be solely responsible for the
+          investigation, defence, settlement, and discharge of any such claim.
+        </p>
+        <p>
+          <strong>(g) Legal compliance.</strong> You represent and warrant that (i) you are not
+          located in a country that is subject to a U.S. Government embargo, or that has been
+          designated by the U.S. Government as a “terrorist supporting” country; and (ii) you
+          are not listed on any U.S. Government list of prohibited or restricted parties.
+        </p>
+        <p>
+          <strong>(h) Developer name and address.</strong> Any questions, complaints, or claims
+          relating to the app should be directed to <strong>[LEGAL ENTITY NAME]</strong>,
+          <strong>[STREET, POSTCODE CITY, GERMANY]</strong>, email
+          <a href="mailto:support@giftl-ai.com">support@giftl-ai.com</a>.
+        </p>
+        <p>
+          <strong>(i) Third-party beneficiary.</strong> You acknowledge and agree that Apple, and
+          Apple's subsidiaries, are third-party beneficiaries of these Terms, and that upon your
+          acceptance of these Terms, Apple will have the right (and will be deemed to have
+          accepted the right) to enforce these Terms against you as a third-party beneficiary.
+        </p>
+      </div>
+    </section>
+
+    <section class="chap" id="general">
+      <header>
+        <span class="num">§ 19</span>
+        <h2>General provisions</h2>
+      </header>
+      <h3>19.1 Entire agreement</h3>
+      <p>
+        These Terms, together with our <a href="/privacy">Privacy Policy</a>, are the entire
+        agreement between you and us regarding the Service and supersede any prior agreements.
+      </p>
+      <h3>19.2 Severability</h3>
+      <p>
+        If any provision of these Terms is held to be invalid or unenforceable, the remaining
+        provisions will remain in full force, and the invalid provision will be replaced by a
+        valid one that most closely reflects the original intent.
+      </p>
+      <h3>19.3 No waiver</h3>
+      <p>
+        Our failure to enforce any right or provision of these Terms is not a waiver of that
+        right or provision.
+      </p>
+      <h3>19.4 Assignment</h3>
+      <p>
+        You may not assign or transfer these Terms without our prior written consent. We may
+        assign these Terms in connection with a merger, acquisition, or sale of assets, or by
+        operation of law, with reasonable notice to you.
+      </p>
+      <h3>19.5 Language</h3>
+      <p>
+        These Terms are written in English. We may provide a translation into other languages
+        for convenience, but in the event of any conflict the English version prevails, subject
+        to mandatory provisions of consumer-protection law that require a different language.
+      </p>
+    </section>
+
+    <section class="chap" id="contact">
+      <header>
+        <span class="num">§ 20</span>
+        <h2>Contact</h2>
+      </header>
+      <p>For questions about these Terms or the Service, reach us at:</p>
+      <ul>
+        <li>General support: <a href="mailto:support@giftl-ai.com">support@giftl-ai.com</a></li>
+        <li>Privacy &amp; data rights: <a href="mailto:privacy@giftl-ai.com">privacy@giftl-ai.com</a></li>
+        <li>Security reports: <a href="mailto:security@giftl-ai.com">security@giftl-ai.com</a></li>
+        <li>By post: [LEGAL ENTITY NAME], [STREET, POSTCODE CITY, GERMANY]</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="brand-foot">Giftl<span class="dot">·</span>AI</div>
+      <small>© [YEAR] [LEGAL ENTITY NAME]. All rights reserved.<br>Curated gift recommendations, made in Germany.</small>
+    </div>
+    <nav>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/imprint">Imprint</a>
+      <a href="mailto:support@giftl-ai.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
