@@ -950,26 +950,91 @@ section {
 /* ─────────────────────────────────────────────────── */
 footer {
   border-top: 1px solid var(--border2);
-  padding: 40px 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 64px 48px 32px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.footer-logo { font-family: var(--serif); font-size: 18px; color: var(--gold); }
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 56px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.footer-brand { max-width: 320px; }
+
+.footer-logo { font-family: var(--serif); font-size: 22px; color: var(--gold); }
 .footer-logo em { font-style: italic; }
 
-.footer-links {
-  display: flex;
-  gap: 28px;
-  list-style: none;
+.footer-tagline {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+  line-height: 1.6;
+  max-width: 280px;
 }
-.footer-links a { font-size: 12px; color: var(--faint); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: var(--text2); }
+.footer-made {
+  font-size: 10px;
+  color: var(--faint);
+  margin-top: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
 
-.footer-copy { font-size: 12px; color: var(--faint); }
+.footer-col h4 {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a {
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-response {
+  font-size: 11px;
+  color: var(--faint);
+  font-style: italic;
+  margin-top: 6px;
+  display: block;
+}
+.footer-email {
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 400;
+}
+.footer-email:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--faint);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom-right {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.footer-flag {
+  color: var(--muted);
+  letter-spacing: 1px;
+}
 
 /* ─────────────────────────────────────────────────── */
 /* DIVIDER / MARQUEE                                   */
@@ -1052,8 +1117,14 @@ footer {
   .culture-section > div { grid-template-columns: 1fr; gap: 40px; }
   .proof-grid { grid-template-columns: 1fr; }
 
-  footer { flex-direction: column; gap: 20px; text-align: center; }
-  .footer-links { justify-content: center; }
+  /* Footer — collapse 4 columns to a single stacked column */
+  footer { padding: 48px 24px 32px; }
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-bottom: 32px;
+  }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
 }
 </style>
 </head>
@@ -1577,14 +1648,57 @@ footer {
 
 <!-- ── FOOTER ────────────────────────────────────────── -->
 <footer>
-  <span class="footer-logo">Giftl<em>-AI</em></span>
-  <ul class="footer-links">
-    <li><a href="/privacy">Privacy Policy</a></li>
-    <li><a href="/terms">Terms of Service</a></li>
-    <li><a href="#">Affiliate Disclosure</a></li>
-    <li><a href="mailto:support@giftl-ai.com">Contact</a></li>
-  </ul>
-  <span class="footer-copy">© 2026 Giftl-AI</span>
+  <div class="footer-top">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <span class="footer-logo">Giftl<em>-AI</em></span>
+      <p class="footer-tagline">
+        The gift they actually want — because you actually know them.
+      </p>
+      <p class="footer-made">Crafted with care in Germany</p>
+    </div>
+
+    <!-- Product column -->
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#manager">Manager</a></li>
+        <li><a href="#knows">How it knows them</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal column -->
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/imprint">Imprint</a></li>
+        <li><a href="/terms#affiliates">Affiliate Disclosure</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact column -->
+    <div class="footer-col">
+      <h4>Get in touch</h4>
+      <ul>
+        <li>
+          <a class="footer-email" href="mailto:info@giftl-ai.com">info@giftl-ai.com</a>
+          <span class="footer-response">We reply within 48 hours.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Giftl-AI · All rights reserved.</span>
+    <span class="footer-bottom-right">
+      <span class="footer-flag">Made in 🇩🇪 Germany</span>
+    </span>
+  </div>
 </footer>
 
 <script>
